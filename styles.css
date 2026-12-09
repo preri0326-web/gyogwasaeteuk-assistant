@@ -1,0 +1,269 @@
+:root {
+  --blue: #3d78ad;
+  --pale-blue: #edf5ff;
+  --step-blue: #dfeafd;
+  --text: #20283a;
+  --muted: #8290a7;
+  --line: #e5eaf1;
+  --green: #1cae64;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 820px;
+  min-height: 100vh;
+  color: var(--text);
+  background: #f1f6fc;
+  font-family: "Pretendard", "Malgun Gothic", sans-serif;
+}
+
+.app-header {
+  height: 116px;
+  padding: 31px 48px 24px 32px;
+  background: #fff;
+  border-bottom: 1px solid #e7edf4;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.app-header h1 {
+  margin: 0;
+  color: #3679b7;
+  font-size: 25px;
+  line-height: 1.25;
+  letter-spacing: -1px;
+}
+
+.app-header p {
+  margin: 10px 0 0;
+  color: #718299;
+  font-size: 15px;
+}
+
+.sync-status {
+  margin-top: 0;
+  min-width: 118px;
+  height: 38px;
+  border: 0;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--green);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sync-status span:first-child {
+  margin-right: 7px;
+  font-size: 19px;
+}
+
+.workspace {
+  height: calc(100vh - 116px);
+  min-height: 652px;
+  display: grid;
+  grid-template-columns: 350px minmax(330px, 1fr);
+  gap: 16px;
+  padding: 21px 24px 24px;
+}
+
+.left-column {
+  display: grid;
+  grid-template-rows: 261px minmax(0, 1fr);
+  gap: 16px;
+  min-height: 0;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #edf1f5;
+  border-radius: 12px;
+  box-shadow: 0 3px 13px rgba(59, 91, 125, 0.025);
+}
+
+.basic-card,
+.student-card,
+.output-card {
+  padding: 20px 24px;
+}
+
+.card h2 {
+  margin: 0 0 20px;
+  font-size: 20px;
+  line-height: 26px;
+  letter-spacing: -0.5px;
+}
+
+.step-number {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-right: 11px;
+  border-radius: 50%;
+  background: var(--step-blue);
+  color: #3974ae;
+  font-size: 17px;
+  vertical-align: 2px;
+}
+
+label {
+  display: block;
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+select {
+  width: 100%;
+  height: 50px;
+  padding: 0 18px;
+  border: 1.5px solid #dfe5ec;
+  border-radius: 9px;
+  background: #fff;
+  color: #26303e;
+  font-size: 16px;
+  outline: none;
+}
+
+select:focus {
+  border-color: #84aacf;
+  box-shadow: 0 0 0 3px rgba(61, 120, 173, 0.08);
+}
+
+.grade-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.student-card,
+.output-card {
+  min-height: 0;
+}
+
+.student-area,
+.output-area {
+  height: calc(100% - 46px);
+  min-height: 170px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+}
+
+.empty-message {
+  margin: 0;
+  color: #96a2b5;
+  font-size: 16px;
+  text-align: center;
+}
+
+.student-list {
+  width: 100%;
+  height: 100%;
+  align-self: flex-start;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding-top: 2px;
+}
+
+.student-button {
+  height: 44px;
+  border: 1px solid #dde5ef;
+  border-radius: 8px;
+  background: #fff;
+  color: #303c50;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.student-button:hover,
+.student-button.active {
+  border-color: #77a1c8;
+  background: var(--pale-blue);
+  color: #316fa7;
+  font-weight: 700;
+}
+
+.output-card {
+  position: relative;
+}
+
+.output-area {
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.result-wrap {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.result-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  color: #718299;
+  font-size: 13px;
+}
+
+.result-text {
+  width: 100%;
+  flex: 1;
+  min-height: 220px;
+  resize: none;
+  border: 1px solid #dde5ef;
+  border-radius: 9px;
+  padding: 16px;
+  color: #2c3748;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.75;
+  outline: none;
+}
+
+.result-text:focus {
+  border-color: #84aacf;
+  box-shadow: 0 0 0 3px rgba(61, 120, 173, 0.08);
+}
+
+.action-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.action-button {
+  height: 40px;
+  padding: 0 15px;
+  border: 1px solid #cfd9e6;
+  border-radius: 8px;
+  background: #fff;
+  color: #426889;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.action-button.primary {
+  border-color: #3979b2;
+  background: #3979b2;
+  color: #fff;
+}
+
+@media (max-width: 900px) {
+  .workspace {
+    grid-template-columns: 320px minmax(330px, 1fr);
+  }
+}

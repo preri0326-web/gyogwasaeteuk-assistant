@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>교과세특 자동 작성 도우미</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <h1>교과세특 자동 작성 도우미</h1>
+        <p>구글 시트 연동 기반 맞춤형 세특 생성기</p>
+      </div>
+      <button class="sync-status" type="button" id="syncStatus">
+        <span aria-hidden="true">✓</span>
+        <span id="syncText">연동 완료</span>
+      </button>
+    </header>
+
+    <main class="workspace">
+      <aside class="left-column">
+        <section class="card basic-card">
+          <h2><span class="step-number">1</span> 기본 설정</h2>
+
+          <label for="subject">과목 선택</label>
+          <select id="subject">
+            <option value="영어">영어</option>
+            <option value="국어">국어</option>
+            <option value="수학">수학</option>
+            <option value="과학">과학</option>
+            <option value="사회">사회</option>
+            <option value="정보">정보</option>
+          </select>
+
+          <div class="grade-row">
+            <div>
+              <label for="grade">학년</label>
+              <select id="grade">
+                <option value="">선택</option>
+                <option value="1">1학년</option>
+                <option value="2">2학년</option>
+                <option value="3">3학년</option>
+              </select>
+            </div>
+            <div>
+              <label for="classNumber">학급</label>
+              <select id="classNumber">
+                <option value="">선택</option>
+                <option value="1">1반</option>
+                <option value="2">2반</option>
+                <option value="3">3반</option>
+                <option value="4">4반</option>
+                <option value="5">5반</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <section class="card student-card">
+          <h2><span class="step-number">2</span> 작성 대상 학생 선택</h2>
+          <div id="studentArea" class="student-area">
+            <p class="empty-message">학년과 학급을 먼저 선택해주세요.</p>
+          </div>
+        </section>
+      </aside>
+
+      <section class="card output-card">
+        <h2><span class="step-number">3</span> 개별 세특 작성 (자동 조합)</h2>
+        <div id="outputArea" class="output-area">
+          <p class="empty-message">왼쪽에서 작성할 학생을 선택해주세요.</p>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

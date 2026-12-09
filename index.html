@@ -5,18 +5,70 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>교과세특 자동 작성 도우미</title>
     <link rel="stylesheet" href="styles.css" />
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
   </head>
   <body>
     <header class="app-header">
       <div>
         <h1>교과세특 자동 작성 도우미</h1>
-        <p>구글 시트 연동 기반 맞춤형 세특 생성기</p>
+        <p>Google Sheets 직접 연결 · 시트 기반 세특 초안</p>
       </div>
-      <button class="sync-status" type="button" id="syncStatus">
-        <span aria-hidden="true">✓</span>
-        <span id="syncText">연동 완료</span>
+      <button class="sync-status" type="button" id="syncStatus" aria-haspopup="dialog">
+        <span aria-hidden="true">⚙</span>
+        <span id="syncText">연동 설정</span>
       </button>
     </header>
+
+    <dialog id="settingsDialog" aria-labelledby="settingsTitle">
+      <div class="dialog-header">
+        <div>
+          <h2 id="settingsTitle">Google Sheets 연동 설정</h2>
+          <p>시트는 비공개로 유지하고 Google 로그인으로 읽기 권한만 요청합니다.</p>
+        </div>
+        <button class="icon-button" type="button" id="closeSettings" aria-label="닫기">×</button>
+      </div>
+
+      <div class="settings-fields">
+        <label for="spreadsheetId">스프레드시트 URL 또는 ID</label>
+        <input id="spreadsheetId" type="text" autocomplete="url" placeholder="https://docs.google.com/spreadsheets/d/..." />
+
+        <label for="oauthClientId">OAuth 클라이언트 ID</label>
+        <input id="oauthClientId" type="text" autocomplete="off" placeholder="...apps.googleusercontent.com" />
+
+        <div class="tab-fields">
+          <div>
+            <label for="studentsTab">학생 명단 탭 이름</label>
+            <input id="studentsTab" type="text" value="학생명단" />
+          </div>
+          <div>
+            <label for="activitiesTab">활동 기록 탭 이름</label>
+            <input id="activitiesTab" type="text" value="활동" />
+          </div>
+        </div>
+
+        <details class="sheet-help">
+          <summary>필요한 시트 열 구조와 설정 안내</summary>
+          <div>
+            <p><strong>학생명단</strong> 탭의 첫 행: 학년, 반, 번호, 이름</p>
+            <p><strong>활동</strong> 탭의 첫 행: 학년, 반, 번호, 과목, 활동내용</p>
+            <p>선택 열: 관찰내용, 성장/역량. 학생명단과 활동의 번호가 같아야 합니다.</p>
+            <ol>
+              <li>Google Cloud에서 Google Sheets API를 사용 설정하고 웹 애플리케이션 OAuth 클라이언트 ID를 만듭니다.</li>
+              <li>승인된 JavaScript 원본에 <code>https://preri0326-web.github.io</code>를 추가합니다.</li>
+              <li>OAuth 동의 화면에서 본인 계정을 테스트 사용자로 추가합니다.</li>
+              <li>아래 클라이언트 ID를 입력하고, 사이트에서 Google 계정으로 로그인합니다.</li>
+            </ol>
+            <p class="privacy-note">클라이언트 ID는 비밀값이 아닙니다. 클라이언트 시크릿이나 학생 정보를 공개 저장소에 올리지 마세요.</p>
+          </div>
+        </details>
+
+        <p id="settingsMessage" class="settings-message" role="status" aria-live="polite"></p>
+        <div class="dialog-actions">
+          <button class="action-button" type="button" id="saveSettings">설정 저장</button>
+          <button class="action-button primary" type="button" id="connectGoogle">Google 계정 연결 및 시트 불러오기</button>
+        </div>
+      </div>
+    </dialog>
 
     <main class="workspace">
       <aside class="left-column">
@@ -60,13 +112,13 @@
         <section class="card student-card">
           <h2><span class="step-number">2</span> 작성 대상 학생 선택</h2>
           <div id="studentArea" class="student-area">
-            <p class="empty-message">학년과 학급을 먼저 선택해주세요.</p>
+            <p class="empty-message">먼저 상단의 연동 설정에서 Google 계정을 연결해주세요.</p>
           </div>
         </section>
       </aside>
 
       <section class="card output-card">
-        <h2><span class="step-number">3</span> 개별 세특 작성 (자동 조합)</h2>
+        <h2><span class="step-number">3</span> 개별 세특 작성 (시트 내용 조합)</h2>
         <div id="outputArea" class="output-area">
           <p class="empty-message">왼쪽에서 작성할 학생을 선택해주세요.</p>
         </div>
